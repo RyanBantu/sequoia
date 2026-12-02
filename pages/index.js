@@ -1,100 +1,126 @@
 import Head from "next/head";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import { ExportVideo, TileSwatch } from "../components/Media";
+import { TILES } from "../lib/site";
+
+const HeroScene = dynamic(() => import("../components/three/HeroScene"), { ssr: false });
+
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 
 export default function Home() {
   return (
-    <div className="export-page">
+    <>
       <Head>
+        <title>Sequoia Enterprises | Exports, Tiles & Interiors</title>
         <meta
           name="description"
-          content="Sequoia Enterprises - Global Exporters of Organic & Premium Food Products from India to the World."
+          content="Sequoia Enterprises, Hyderabad: exports of agro products, spices, dry fruits and pharmaceuticals; wholesale project tiles; turnkey residential and commercial interiors."
         />
-        <meta
-          name="keywords"
-          content="organic food exporter India, spices export, basmati rice, tea coffee export, agro commodities"
-        />
-        <title>Sequoia Enterprises | Global Exporters of Organic & Premium Food Products</title>
       </Head>
 
-      <section className="hero export-hero">
-        <div className="hero__inner">
-          <h1 className="hero__title">Exporting Nature&apos;s Best to the World</h1>
-          <p className="hero__subtitle">
-            Premium Organic & Conventional Food Products from India.
+      <section className="hero">
+        <HeroScene />
+        <div className="hero__veil" />
+        <div className="container hero__content">
+          <p className="eyebrow reveal">Sequoia Enterprises · Hyderabad</p>
+          <h1 className="reveal">
+            Three divisions.
+            <br />
+            <em>One standard of care.</em>
+          </h1>
+          <p className="lead reveal">
+            We export India&rsquo;s finest produce and pharmaceuticals, supply tiles to large building projects, and deliver
+            turnkey interiors, all from one team.
           </p>
-          <div className="hero__cta">
-            <Link href="/products" className="btn btn--outline">Our Products</Link>
+          <div className="hero__actions reveal">
+            <a href="#divisions" className="btn btn--primary">
+              Explore divisions <Arrow />
+            </a>
+            <a href="#contact" className="btn btn--ghost">
+              Get in touch
+            </a>
           </div>
         </div>
-      </section>
-
-      <section className="section section--white">
-        <div className="container-narrow">
-          <h2 className="section__title">About Sequoia Enterprises</h2>
-          <p className="section__lead">
-            Sequoia Enterprises is a globally oriented export company specializing in organic and premium food products. We connect trusted Indian producers with international markets, delivering quality, consistency, and reliability.
-          </p>
+        <div className="hero__scroll" aria-hidden="true">
+          <span />
         </div>
       </section>
 
-      <section className="section section--blue core-product">
+      <section className="section" id="divisions">
         <div className="container">
-          <h2 className="section__title section__title--light">Our Core Product</h2>
-          <div className="core-product__wrap">
-            <div className="core-product__image-wrap">
-              <img
-                src="/img/turmeric-core.jpeg"
-                alt="Turmeric powder and root from Eastern Ghats - naturally grown and sourced"
-                className="core-product__image"
-                width={600}
-                height={400}
-              />
-              <p className="core-product__caption">
-                Naturally grown and sourced from the hills — Eastern Ghats
-              </p>
-            </div>
-            <div className="product-grid product-grid--feature">
-              <Link href="/products" className="product-card product-card--main">
-                <span className="product-card__icon">Turmeric</span>
-                <h3>Turmeric Powder</h3>
-                <p className="product-card__desc">Premium-grade, internationally certified</p>
-              </Link>
-              <div className="product-card">
-                <span className="product-card__icon">More</span>
-                <h3>Expanding portfolio</h3>
-                <p className="product-card__desc">Organic & natural products</p>
+          <div className="section-head reveal">
+            <p className="eyebrow">Our divisions</p>
+            <h2>Where would you like to begin?</h2>
+          </div>
+
+          <div className="divisions">
+            <Link href="/exports" className="division division--exports reveal">
+              <ExportVideo className="division__media" />
+              <div className="division__shade" />
+              <div className="division__body">
+                <span className="division__index">01</span>
+                <h3>Exports</h3>
+                <p>Agro products · Spices · Dry fruits · Pharmaceutical products</p>
+                <span className="division__go">
+                  Open Exports <Arrow />
+                </span>
               </div>
+            </Link>
+
+            <Link href="/tiles" className="division division--tiles reveal">
+              <div className="division__media division__mosaic" aria-hidden="true">
+                {Array.from({ length: 36 }, (_, i) => TILES[(i * 5 + Math.floor(i / 6)) % TILES.length]).map((t, i) => (
+                  <TileSwatch key={i} tile={t} size={140} />
+                ))}
+              </div>
+              <div className="division__shade" />
+              <div className="division__body">
+                <span className="division__index">02</span>
+                <h3>Tiles</h3>
+                <p>Project supply for hi-rise &amp; standalone buildings · Wholesale only</p>
+                <span className="division__go">
+                  Open Tiles <Arrow />
+                </span>
+              </div>
+            </Link>
+
+            <Link href="/interiors" className="division division--interiors reveal">
+              <img className="division__media" src="/img/project-image-5.jpg" alt="" loading="lazy" />
+              <div className="division__shade" />
+              <div className="division__body">
+                <span className="division__index">03</span>
+                <h3>Interiors</h3>
+                <p>Residential &amp; commercial · Turnkey projects only</p>
+                <span className="division__go">
+                  Open Interiors <Arrow />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--mist">
+        <div className="container pillars">
+          {[
+            ["Direct sourcing", "No middlemen. We work straight with farms, manufacturers and our own site teams."],
+            ["Project scale", "15 manufacturing partners producing up to 5 lakh sq ft of tiles a day."],
+            ["Turnkey delivery", "One contract from design to handover, with no loose ends."],
+            ["Quality first", "Graded, tested and documented before anything leaves our hands."],
+          ].map(([h, p], i) => (
+            <div className="pillar reveal" key={h} style={{ transitionDelay: `${i * 80}ms` }}>
+              <span className="pillar__dot" />
+              <h3>{h}</h3>
+              <p>{p}</p>
             </div>
-          </div>
-          <div className="text-center" style={{ marginTop: "1.5rem" }}>
-            <Link href="/products" className="btn btn--light">View all products</Link>
-          </div>
+          ))}
         </div>
       </section>
-
-      <section className="section section--white">
-        <div className="container">
-          <h2 className="section__title">Why Choose Us</h2>
-          <ul className="check-list">
-            <li>Global Quality Standards</li>
-            <li>Competitive Pricing</li>
-            <li>Reliable Supply Chain</li>
-            <li>Custom Packaging</li>
-            <li>Ethical Sourcing</li>
-            <li>Long-Term Partnership Focus</li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section section--blue">
-        <div className="container-narrow text-center">
-          <h2 className="section__title section__title--light">Global Presence</h2>
-          <p className="section__lead section__lead--light">
-            Serving Asia, Europe, Middle East & Oceania.
-          </p>
-          <Link href="/about" className="btn btn--light">Learn More About Us</Link>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }
